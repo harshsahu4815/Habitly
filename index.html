@@ -39,7 +39,7 @@
         </a>
 
         <div class="header-meta">
-          <p class="header-date">Monday, 21 December 2026</p>
+          <p class="header-date" id="current-date">Monday, 21 December 2026</p>
           <div class="profile" role="group" aria-label="Signed in as Harsh Sahu">
             <span class="profile-avatar" aria-hidden="true">HS</span>
             <span class="profile-copy">
@@ -63,14 +63,38 @@
           <p class="welcome-sub">Small steps every day lead to big changes.</p>
         </div>
         <p class="welcome-chip">
-          <span aria-hidden="true">🔥</span>
-          <span><strong>12-day</strong> streak running</span>
+          <span aria-hidden="true">🌱</span>
+          <span>
+            <strong id="welcome-progress">0 of 0</strong><span id="welcome-progress-label"> habits done today</span>
+          </span>
         </p>
       </section>
 
-      <!-- ===== Summary statistics ===== -->
+      <!-- ===== Daily quote (populated by script.js via DummyJSON) ===== -->
+      <section class="quote-card quote-card--loading" id="quote-card" aria-labelledby="quote-label">
+        <span class="quote-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="presentation" focusable="false">
+            <path
+              d="M9.6 6.5C6.4 7.7 4.8 10.3 4.8 13.4V18h5.4v-5.6H7.6c0-1.7.9-2.9 2.9-3.6l-.9-2.3Zm8.4 0c-3.2 1.2-4.8 3.8-4.8 6.9V18H18.6v-5.6H16c0-1.7.9-2.9 2.9-3.6L18 6.5Z"
+            />
+          </svg>
+        </span>
+        <div class="quote-body">
+          <p class="eyebrow" id="quote-label">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Quote of the day
+          </p>
+          <blockquote class="quote-block">
+            <p class="quote-text" id="quote-text">Loading...</p>
+            <footer class="quote-author" id="quote-author">Fetching today's inspiration</footer>
+          </blockquote>
+        </div>
+        <span class="quote-mark" aria-hidden="true">”</span>
+      </section>
+
+      <!-- ===== Live summary statistics ===== -->
       <section class="summary" aria-label="Summary statistics">
-        <!-- Card 1: daily completion -->
+        <!-- Card 1: habits completed today -->
         <article class="stat-card">
           <div class="stat-head">
             <h2 class="stat-label">Done Today</h2>
@@ -80,59 +104,55 @@
               </svg>
             </span>
           </div>
-          <p class="stat-value">3<span class="stat-value-sub">/5</span></p>
-          <p class="stat-note">60% completed</p>
-          <div
-            class="progress progress--slim"
-            role="progressbar"
-            aria-label="Habits completed today"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="60"
-          >
-            <span class="progress-fill" style="--progress: 60%"></span>
+          <p class="stat-value">
+            <span id="stat-done">0</span><span class="stat-value-sub">/<span id="stat-total">0</span></span>
+          </p>
+          <p class="stat-note" id="stat-done-note">0% completed</p>
+          <div class="stat-bottom">
+            <div
+              class="progress progress--slim"
+              id="today-progress"
+              role="progressbar"
+              aria-label="Habits completed today"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span class="progress-fill" id="today-progress-fill" style="--progress: 0%"></span>
+            </div>
           </div>
         </article>
 
-        <!-- Card 2: best streak -->
+        <!-- Card 2: total habits in the routine -->
         <article class="stat-card">
           <div class="stat-head">
-            <h2 class="stat-label">Best Streak</h2>
-            <span class="stat-icon stat-icon--amber" aria-hidden="true">🔥</span>
+            <h2 class="stat-label">Total Habits</h2>
+            <span class="stat-icon stat-icon--amber" aria-hidden="true">🎯</span>
           </div>
-          <p class="stat-value">12 <span class="stat-value-unit">Days</span></p>
-          <p class="stat-note">Your personal best</p>
-          <div class="streak-dots" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <p class="stat-value" id="stat-habits">0</p>
+          <p class="stat-note" id="stat-habits-note">Add your first habit</p>
+          <div class="stat-bottom">
+            <div class="stat-emojis" id="stat-emojis" aria-hidden="true"></div>
           </div>
         </article>
 
-        <!-- Card 3: weekly consistency -->
+        <!-- Card 3: all-time check-ins -->
         <article class="stat-card">
           <div class="stat-head">
-            <h2 class="stat-label">This Week</h2>
-            <span class="stat-icon stat-icon--indigo" aria-hidden="true">
-              <svg viewBox="0 0 24 24" role="presentation" focusable="false">
-                <path d="M4 19V10M10 19V5M16 19v-7M22 19H2" />
-              </svg>
-            </span>
+            <h2 class="stat-label">Total Check-ins</h2>
+            <span class="stat-icon stat-icon--indigo" aria-hidden="true">✨</span>
           </div>
-          <p class="stat-value">78<span class="stat-value-sub">%</span></p>
-          <p class="stat-note">Great consistency!</p>
-          <div
-            class="progress progress--slim"
-            role="progressbar"
-            aria-label="Weekly consistency"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="78"
-          >
-            <span class="progress-fill" style="--progress: 78%"></span>
+          <p class="stat-value" id="stat-checkins">0</p>
+          <p class="stat-note" id="stat-checkins-note">Complete a habit to begin</p>
+          <div class="stat-bottom">
+            <p class="stat-latest" id="stat-latest">
+              <span class="latest-dot" aria-hidden="true"></span>No check-ins yet
+            </p>
           </div>
         </article>
       </section>
 
-      <!-- ===== Habit list ===== -->
+      <!-- ===== Habit list: cards are rendered dynamically by script.js ===== -->
       <section class="habits" aria-labelledby="habits-title">
         <div class="section-head">
           <div>
@@ -142,215 +162,70 @@
             </p>
             <h2 id="habits-title" class="section-title">My Daily Habits</h2>
           </div>
-          <p class="section-count">
+          <p class="section-count" aria-live="polite">
             <span class="count-dot" aria-hidden="true"></span>
-            5 habits to track
+            <span id="habit-count-text">0 habits to track</span>
           </p>
         </div>
 
-        <div class="habit-grid">
-          <!-- Habit 1 -->
-          <article class="habit-card">
-            <div class="habit-head">
-              <span class="habit-icon" aria-hidden="true">💧</span>
-              <span class="streak-pill"><span aria-hidden="true">🔥</span> 7 days</span>
+        <!-- Add a new habit -->
+        <section class="add-habit" aria-labelledby="add-habit-title">
+          <div class="add-habit-head">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Build your routine
+              </p>
+              <h3 class="add-habit-title" id="add-habit-title">Add a new habit</h3>
             </div>
-            <div class="habit-title-row">
-              <h3 class="habit-name">Drink Water</h3>
-              <span class="badge badge--health">HEALTH</span>
-            </div>
-            <dl class="habit-meta">
-              <div>
-                <dt>Daily target</dt>
-                <dd>8 glasses daily</dd>
-              </div>
-              <div>
-                <dt>Progress</dt>
-                <dd>5/8 glasses</dd>
-              </div>
-            </dl>
-            <div class="habit-progress">
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Drink Water progress"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="62"
-              >
-                <span class="progress-fill" style="--progress: 62%"></span>
-              </div>
-              <span class="progress-label">62%</span>
-            </div>
-            <div class="habit-foot">
-              <span class="habit-hint">Keep sipping</span>
-              <button class="btn-complete" type="button">Complete</button>
-            </div>
-          </article>
+            <p class="add-habit-note">Small steps, repeated daily.</p>
+          </div>
 
-          <!-- Habit 2: completed state -->
-          <article class="habit-card habit-card--complete">
-            <div class="habit-head">
-              <span class="habit-icon" aria-hidden="true">📚</span>
-              <span class="streak-pill"><span aria-hidden="true">🔥</span> 12 days</span>
+          <form class="habit-form" id="habit-form" novalidate>
+            <div class="form-field form-field--name">
+              <label class="form-label" for="habit-name">Habit name</label>
+              <input
+                class="text-input"
+                id="habit-name"
+                name="habitName"
+                type="text"
+                placeholder="e.g., Read 10 pages"
+                autocomplete="off"
+                maxlength="48"
+                aria-describedby="habit-message"
+                required
+              />
             </div>
-            <div class="habit-title-row">
-              <h3 class="habit-name">Read Books</h3>
-              <span class="badge badge--learning">LEARNING</span>
-            </div>
-            <dl class="habit-meta">
-              <div>
-                <dt>Daily target</dt>
-                <dd>30 minutes daily</dd>
-              </div>
-              <div>
-                <dt>Progress</dt>
-                <dd>30/30 min</dd>
-              </div>
-            </dl>
-            <div class="habit-progress">
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Read Books progress"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="100"
-              >
-                <span class="progress-fill" style="--progress: 100%"></span>
-              </div>
-              <span class="progress-label">100%</span>
-            </div>
-            <div class="habit-foot">
-              <span class="habit-hint habit-hint--done">
-                <span class="check-dot" aria-hidden="true">✓</span>
-                Completed today
-              </span>
-              <button class="btn-complete btn-complete--done" type="button" disabled>
-                Completed
-              </button>
-            </div>
-          </article>
 
-          <!-- Habit 3 -->
-          <article class="habit-card">
-            <div class="habit-head">
-              <span class="habit-icon" aria-hidden="true">🏋️</span>
-              <span class="streak-pill"><span aria-hidden="true">🔥</span> 5 days</span>
-            </div>
-            <div class="habit-title-row">
-              <h3 class="habit-name">Workout</h3>
-              <span class="badge badge--fitness">FITNESS</span>
-            </div>
-            <dl class="habit-meta">
-              <div>
-                <dt>Daily target</dt>
-                <dd>45 minutes daily</dd>
-              </div>
-              <div>
-                <dt>Progress</dt>
-                <dd>20/45 min</dd>
-              </div>
-            </dl>
-            <div class="habit-progress">
+            <div class="form-field form-field--emoji">
+              <span class="form-label" id="emoji-picker-label">Pick an emoji</span>
               <div
-                class="progress"
-                role="progressbar"
-                aria-label="Workout progress"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="44"
+                class="emoji-picker"
+                id="emoji-picker"
+                role="group"
+                aria-labelledby="emoji-picker-label"
               >
-                <span class="progress-fill" style="--progress: 44%"></span>
+                <!-- Emoji buttons are generated by script.js -->
               </div>
-              <span class="progress-label">44%</span>
             </div>
-            <div class="habit-foot">
-              <span class="habit-hint">25 min to go</span>
-              <button class="btn-complete" type="button">Complete</button>
-            </div>
-          </article>
 
-          <!-- Habit 4 -->
-          <article class="habit-card">
-            <div class="habit-head">
-              <span class="habit-icon" aria-hidden="true">🧘</span>
-              <span class="streak-pill"><span aria-hidden="true">🔥</span> 3 days</span>
-            </div>
-            <div class="habit-title-row">
-              <h3 class="habit-name">Meditation</h3>
-              <span class="badge badge--mind">MINDFULNESS</span>
-            </div>
-            <dl class="habit-meta">
-              <div>
-                <dt>Daily target</dt>
-                <dd>15 minutes daily</dd>
-              </div>
-              <div>
-                <dt>Progress</dt>
-                <dd>10/15 min</dd>
-              </div>
-            </dl>
-            <div class="habit-progress">
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Meditation progress"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="67"
-              >
-                <span class="progress-fill" style="--progress: 67%"></span>
-              </div>
-              <span class="progress-label">67%</span>
-            </div>
-            <div class="habit-foot">
-              <span class="habit-hint">5 min to go</span>
-              <button class="btn-complete" type="button">Complete</button>
-            </div>
-          </article>
+            <button class="btn-add" type="submit">Add Habit</button>
 
-          <!-- Habit 5 -->
-          <article class="habit-card">
-            <div class="habit-head">
-              <span class="habit-icon" aria-hidden="true">💻</span>
-              <span class="streak-pill"><span aria-hidden="true">🔥</span> 9 days</span>
-            </div>
-            <div class="habit-title-row">
-              <h3 class="habit-name">Learn Coding</h3>
-              <span class="badge badge--productivity">PRODUCTIVITY</span>
-            </div>
-            <dl class="habit-meta">
-              <div>
-                <dt>Daily target</dt>
-                <dd>1 hour daily</dd>
-              </div>
-              <div>
-                <dt>Progress</dt>
-                <dd>45/60 min</dd>
-              </div>
-            </dl>
-            <div class="habit-progress">
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Learn Coding progress"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="75"
-              >
-                <span class="progress-fill" style="--progress: 75%"></span>
-              </div>
-              <span class="progress-label">75%</span>
-            </div>
-            <div class="habit-foot">
-              <span class="habit-hint">15 min to go</span>
-              <button class="btn-complete" type="button">Complete</button>
-            </div>
-          </article>
+            <p
+              class="form-message"
+              id="habit-message"
+              role="alert"
+              aria-live="polite"
+              hidden
+            ></p>
+          </form>
+        </section>
 
-          <!-- Bonus daily tip tile: completes the sixth grid cell without adding a sixth habit -->
-          <aside class="tip-card" aria-label="Daily tip">
+        <!-- Habit cards + bonus daily tip (script.js inserts cards before the tip) -->
+        <div class="habit-grid" id="habit-grid">
+          <!-- Dynamic habit cards are inserted here by renderHabits() -->
+
+          <aside class="tip-card" id="tip-card" aria-label="Daily tip">
             <div class="tip-top">
               <span class="tip-label"><span class="tip-dot" aria-hidden="true"></span> Daily tip</span>
               <span class="tip-icon" aria-hidden="true">🌱</span>
@@ -363,55 +238,14 @@
             <p class="tip-foot"><span aria-hidden="true">✦</span> One small step counts.</p>
           </aside>
         </div>
-      </section>
 
-      <!-- ===== Weekly consistency ===== -->
-      <section class="weekly" aria-labelledby="weekly-title">
-        <div class="weekly-copy">
-          <p class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Last week
+        <!-- Friendly empty state shown when there are no habits -->
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">🌱</span>
+          <h3 class="empty-title">No habits yet</h3>
+          <p class="empty-text">
+            Start building better habits today! Add your first one using the form above.
           </p>
-          <h2 id="weekly-title" class="section-title">Weekly consistency</h2>
-          <p class="weekly-text">
-            You averaged 78% consistency last week. Thursday was your strongest day — keep the
-            momentum going.
-          </p>
-          <div class="weekly-legend">
-            <span class="legend-item"><span class="legend-swatch legend-swatch--teal"></span> Best day</span>
-            <span class="legend-item"><span class="legend-swatch legend-swatch--soft"></span> Completed</span>
-          </div>
-        </div>
-
-        <div class="weekly-chart" role="img" aria-label="Last week's habit completion: Monday 90%, Tuesday 80%, Wednesday 70%, Thursday 100%, Friday 90%, Saturday 60%, Sunday 55%.">
-          <div class="day">
-            <div class="day-track"><span class="day-fill" style="--value: 90%"></span></div>
-            <span class="day-label">Mon</span>
-          </div>
-          <div class="day">
-            <div class="day-track"><span class="day-fill" style="--value: 80%"></span></div>
-            <span class="day-label">Tue</span>
-          </div>
-          <div class="day">
-            <div class="day-track"><span class="day-fill" style="--value: 70%"></span></div>
-            <span class="day-label">Wed</span>
-          </div>
-          <div class="day day--best">
-            <div class="day-track"><span class="day-fill" style="--value: 100%"></span></div>
-            <span class="day-label">Thu</span>
-          </div>
-          <div class="day">
-            <div class="day-track"><span class="day-fill" style="--value: 90%"></span></div>
-            <span class="day-label">Fri</span>
-          </div>
-          <div class="day">
-            <div class="day-track"><span class="day-fill" style="--value: 60%"></span></div>
-            <span class="day-label">Sat</span>
-          </div>
-          <div class="day">
-            <div class="day-track"><span class="day-fill" style="--value: 55%"></span></div>
-            <span class="day-label">Sun</span>
-          </div>
         </div>
       </section>
     </main>
@@ -422,5 +256,7 @@
         <p class="footer-note">Built with the CodGen Frontend Internship | codgen.in</p>
       </div>
     </footer>
+
+    <script src="script.js" defer></script>
   </body>
 </html>
